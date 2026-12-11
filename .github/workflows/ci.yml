@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-firmware:
+    name: Build Zephyr firmware (ESP32-S3)
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/zephyrproject-rtos/zephyr-build:main
+      options: --user root
+
+    env:
+      ZEPHYR_VERSION: v4.4.0
+      ZEPHYR_WS: /tmp/zephyr-ws
+      BOARD: adafruit_feather_esp32s3/esp32s3/procpu
+      CMAKE_PREFIX_PATH: /opt/toolchains
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure git safe directory
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+
+      - name: Cache Zephyr workspace
+        uses: actions/cache@v4
+        with:
+          path: /tmp/zephyr-ws
+          key: zephyr-${{ env.ZEPHYR_VERSION }}-esp32s3-v1
+
+      - name: Initialize Zephyr workspace
+        run: |
+          if [ ! -d "$ZEPHYR_WS/.west" ]; then
+            west init -m https://github.com/zephyrproject-rtos/zephyr --mr "$ZEPHYR_VERSION" "$ZEPHYR_WS"
+            cd "$ZEPHYR_WS"
+            west config manifest.project-filter -- "-.*,+hal_espressif,+picolibc,+cmsis_6"
+            west update --narrow -o=--depth=1
+            west blobs fetch hal_espressif
+          fi
+
+      - name: Build firmware
+        run: |
+          cd "$ZEPHYR_WS"
+          west zephyr-export
+          west build -p always -d "$GITHUB_WORKSPACE/build" -b "$BOARD" "$GITHUB_WORKSPACE"
+
+      - name: Upload firmware artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: iot-zephycar-esp32s3
+          path: |
+            build/zephyr/zephyr.bin
+            build/zephyr/zephyr.elf
