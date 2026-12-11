@@ -3,6 +3,7 @@ build/
 build_*/
 
 # Editor / OS temporary files
+.vscode/
 *.swp
 *.swo
 *~
