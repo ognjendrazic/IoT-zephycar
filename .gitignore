@@ -1,0 +1,9 @@
+# Zephyr / West build output
+build/
+build_*/
+
+# Editor / OS temporary files
+*.swp
+*.swo
+*~
+.DS_Store

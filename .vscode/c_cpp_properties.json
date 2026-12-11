@@ -1,0 +1,13 @@
+{
+    "configurations": [
+        {
+            "name": "Zephyr (ESP32-S3)",
+            "compileCommands": "${workspaceFolder}/build/compile_commands.json",
+            "compilerPath": "/home/skynet/zephyr-sdk-1.0.1/gnu/xtensa-espressif_esp32s3_zephyr-elf/bin/xtensa-espressif_esp32s3_zephyr-elf-gcc",
+            "intelliSenseMode": "linux-gcc-x64",
+            "cStandard": "c17",
+            "cppStandard": "c++17"
+        }
+    ],
+    "version": 4
+}
