@@ -1,6 +1,7 @@
 #include <zephyr/kernel.h>
 #include <zephyr/sys/printk.h>
 
+// Application entry point
 int main(void)
 {
 	int count = 0;
