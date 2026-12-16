@@ -1,6 +1,6 @@
 # Possible RC Projects
 
-Candidate RC projects buildable from the purchased components in [parts-list.md](./parts-list.md), powered by the **Adafruit ESP32-S3 Feather** running **Zephyr RTOS**.
+Candidate RC projects buildable from the components in [inventory.md](../hardware/inventory.md), powered by the **Adafruit ESP32-S3 Feather** running **Zephyr RTOS**.
 
 ## Ground Vehicles
 
@@ -38,6 +38,6 @@ Candidate RC projects buildable from the purchased components in [parts-list.md]
 
 | Topic | Recommendation |
 | :--- | :--- |
-| **Zephyr Board Target** | Parts list uses **Adafruit ESP32-S3 Feather (PID 5477)** (no TFT), while the template defaults to `adafruit_feather_esp32s3_tft` (PID 5483). Switch to `adafruit_feather_esp32s3/esp32s3/procpu` when targeting PID 5477. |
+| **Zephyr Board Target** | Inventory lists the **Adafruit ESP32-S3 Feather (PID 5477)** (no TFT), while the template defaults to `adafruit_feather_esp32s3_tft` (PID 5483). Switch to `adafruit_feather_esp32s3/esp32s3/procpu` when targeting PID 5477. |
 | **Power Isolation** | Power ESP32-S3 + sensors from the **3.7 V 2000 mAh LiPo** (JST port) and motors/servos from the **4×AA (6 V)** pack with a **shared GND** to prevent brownouts. |
 | **Driver Selection** | Use **DRV8833** for bidirectional motors ≤1.5 A RMS / 2 A peak per channel (TT gear motors). Use **AO3400A + 1N5822** for unidirectional high-current PWM loads (8520 coreless motors, ~5 A stall). |
