@@ -6,14 +6,19 @@ Act as a coding assistant to a **software and mechatronics engineer** building *
 
 - **Target:** Wireless IoT RC vehicle / robotics platform on **Adafruit ESP32-S3 Feather** running **Zephyr RTOS**.
 - **Build System:** Standalone Zephyr RTOS application built with `west` (ensure your Zephyr workspace/environment is configured before running `west`).
-- **Hardware Reference:** See [docs/parts-list.md](docs/parts-list.md), [docs/parts-research.md](docs/parts-research.md), and [docs/projects.md](docs/projects.md).
+- **Hardware Reference:** See [docs/hardware/inventory.md](docs/hardware/inventory.md), [docs/hardware/parts-research.md](docs/hardware/parts-research.md), [docs/ideas/projects.md](docs/ideas/projects.md), and the [architecture plan](docs/architecture/architecture-plan.md).
 
 ## Repository Layout
 
 - `CMakeLists.txt` — Zephyr application CMake configuration
 - `prj.conf` — Kconfig options
 - `src/` — C application source files (`src/main.c`)
-- `docs/` — Hardware inventory, part specs/datasheets, and architecture/project docs
+- `boards/` — Board devicetree overlay (sets the Feather's 4 MB flash size)
+- `docs/architecture/` — Architecture plan
+- `docs/hardware/` — Hardware inventory and part specs/datasheets
+- `docs/ideas/` — Candidate RC project ideas
+- `run.sh` / `run.bat` — Build, flash, and open the serial monitor in one step
+- `.github/workflows/ci.yml` — CI firmware build for pull requests and `main`
 
 ## Build & Verification Commands
 
@@ -52,9 +57,19 @@ Always verify code changes compile cleanly with `west build` (or `west build -p 
 - Do not claim sensor timing, wiring, or device behavior is verified without hardware evidence; distinguish build checks from tests on real hardware.
 - Update `docs/` when hardware wiring, pinouts, or components change.
 
+## Model Selection
+
+The engineer chooses the model and reasoning effort. Agents cannot switch either one, so an agent's job is to flag a mismatch, not to work around it.
+
+- **Intended tiers:** a **high-tier** model (e.g. Opus-class) for higher-complexity work such as hard debugging, architecture decisions, and cross-system design. A **mid-tier** model (e.g. Sonnet-class) for normal tasks. The top, most usage-intensive tier (e.g. Fable-class) is only for when the engineer asks.
+- **Check before starting:** judge whether the task fits the model you are running as. If it is too hard for it, or much simpler than it needs, stop and tell the engineer which tier you would suggest. Wait for them to switch or confirm before continuing.
+- **Check during the work:** if a task turns out harder than expected, stop and report instead of pushing on.
+- **Effort:** the default is **medium** and **high** is the ceiling. If a task needs more than medium, ask the engineer to raise it. Never suggest going above high.
+
 ## Git & Commit Rules
 
 - Default branch is `main`.
 - Follow [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `docs:`, `chore:`, `refactor:`).
+- Pull request titles do not use Conventional Commits. Use the format `#<PR number> <Title>` (e.g. `#1 Initial project setup and documentation`). The number is only known after the PR is created, so create it first, then edit the title.
 - **Do not** add AI attribution, agent names, or `Co-Authored-By` trailers to commits or code.
 - Never commit `build/` artifacts.
