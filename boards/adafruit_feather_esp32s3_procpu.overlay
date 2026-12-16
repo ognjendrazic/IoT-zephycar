@@ -1,0 +1,8 @@
+/*
+ * Board overlay for the Adafruit Feather ESP32-S3 (5477).
+ */
+
+/* The board definition assumes 8 MB flash, but this Feather has 4 MB. */
+&flash0 {
+	reg = <0x0 DT_SIZE_M(4)>;
+};

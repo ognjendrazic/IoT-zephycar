@@ -10,7 +10,7 @@ Thanks for your interest in contributing to **IoT-zephycar**!
    ```bash
    west build -p always
    ```
-4. Open a Pull Request targeting `main` with a brief summary of your changes.
+4. Open a Pull Request targeting `main` with a brief summary of your changes. Title it `#<PR number> <Title>` (e.g. `#1 Initial project setup and documentation`), not in Conventional Commits style. The number is only known after the PR is created, so create it first, then edit the title.
 
 ## Commit Messages
 

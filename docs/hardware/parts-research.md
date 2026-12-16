@@ -1,6 +1,6 @@
 # Parts Research
 
-Technical overview, specifications, and official documentation links for all 22 items in [parts-list.md](./parts-list.md).
+Technical overview, specifications, and official documentation links for the components in [inventory.md](./inventory.md), including items still awaiting delivery.
 
 ## Controller & Power
 

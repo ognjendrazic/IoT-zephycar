@@ -4,9 +4,10 @@ Early-stage IoT RC vehicle project built on the **Adafruit ESP32-S3 Feather** ru
 
 ## Documentation
 
-- [Parts List](docs/parts-list.md) — Purchased hardware components
-- [Parts Research](docs/parts-research.md) — Specs and datasheets for each part
-- [Project Ideas](docs/projects.md) — Candidate RC builds and architecture notes
+- [Architecture Plan](docs/architecture/architecture-plan.md) — Scope, systems, chassis and open decisions for the 4WD RC car
+- [Hardware Inventory](docs/hardware/inventory.md) — Received components and pending deliveries
+- [Parts Research](docs/hardware/parts-research.md) — Specs and datasheets for each part
+- [Project Ideas](docs/ideas/projects.md) — Candidate RC builds and engineering notes
 
 ## Prerequisites
 
